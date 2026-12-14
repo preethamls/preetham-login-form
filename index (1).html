@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preetham LS | Login</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --cyan: #72f6e5; --purple: #9b8cff; }
+    body {
+      min-height: 100vh; display: grid; place-items: center; padding: 24px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
+      color: #f7f7ff; overflow: hidden;
+      background: radial-gradient(ellipse at 15% 15%, #25215a 0%, transparent 38%),
+                  radial-gradient(ellipse at 85% 80%, #123e50 0%, transparent 36%),
+                  #090b16;
+    }
+    .orb { position: fixed; border-radius: 50%; filter: blur(2px); opacity: .65; pointer-events: none; }
+    .orb.one { width: 260px; height: 260px; background: #6954ff55; top: -90px; right: 12%; animation: drift 9s ease-in-out infinite alternate; }
+    .orb.two { width: 220px; height: 220px; background: #38e7ce33; bottom: -80px; left: 8%; animation: drift 11s ease-in-out infinite alternate-reverse; }
+    @keyframes drift { to { transform: translate(35px, 28px) scale(1.12); } }
+    .shell { width: min(100%, 980px); display: grid; grid-template-columns: 1.05fr .95fr; min-height: 590px; position: relative; z-index: 1; border: 1px solid #ffffff20; border-radius: 28px; overflow: hidden; background: #ffffff08; box-shadow: 0 30px 100px #0008; backdrop-filter: blur(20px); }
+    .intro { padding: 58px 48px; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(145deg, #ffffff0c, #ffffff02); border-right: 1px solid #ffffff16; }
+    .brand { letter-spacing: .2em; font-size: 12px; color: var(--cyan); font-weight: 700; }
+    .brand span { display: inline-grid; place-items: center; width: 34px; height: 34px; margin-right: 10px; border: 1px solid #72f6e588; border-radius: 11px; letter-spacing: 0; }
+    .hero h1 { font-size: clamp(42px, 6vw, 66px); line-height: .98; letter-spacing: -.055em; margin-bottom: 22px; }
+    .hero h1 em { color: var(--cyan); font-style: normal; }
+    .hero p { max-width: 340px; color: #a9aec5; line-height: 1.8; font-size: 14px; }
+    .signature { color: #737b9a; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
+    .form-panel { padding: 58px 48px; display: flex; flex-direction: column; justify-content: center; }
+    .eyebrow { color: var(--cyan); text-transform: uppercase; letter-spacing: .18em; font-size: 10px; font-weight: 800; margin-bottom: 12px; }
+    h2 { font-size: 30px; letter-spacing: -.04em; margin-bottom: 9px; }
+    .sub { color: #9da4bd; font-size: 13px; margin-bottom: 34px; }
+    label { display: block; color: #d9dced; font-size: 12px; margin: 0 0 9px; }
+    .field { margin-bottom: 21px; }
+    input { width: 100%; padding: 15px 16px; border: 1px solid #ffffff20; border-radius: 12px; background: #090d1b99; color: white; outline: none; font-size: 13px; transition: .2s; }
+    input::placeholder { color: #68718e; }
+    input:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px #72f6e51a; }
+    .options { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 2px 0 25px; font-size: 11px; color: #a9aec5; }
+    .remember { display: flex; align-items: center; gap: 8px; }
+    .remember input { width: 14px; height: 14px; accent-color: var(--cyan); }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button { width: 100%; border: 0; border-radius: 12px; padding: 15px; color: #071419; font-weight: 800; font-size: 13px; letter-spacing: .04em; cursor: pointer; background: linear-gradient(100deg, var(--cyan), #a4f4d5); box-shadow: 0 9px 28px #72f6e526; transition: transform .2s, box-shadow .2s; }
+    button:hover { transform: translateY(-2px); box-shadow: 0 13px 34px #72f6e544; }
+    .signup { color: #9da4bd; font-size: 12px; text-align: center; margin-top: 24px; }
+    .divider { display: flex; align-items: center; gap: 12px; color: #646d89; font-size: 10px; margin: 25px 0 18px; }
+    .divider::before, .divider::after { content: ""; height: 1px; flex: 1; background: #ffffff18; }
+    .secure { color: #737b96; font-size: 10px; text-align: center; margin-top: 27px; }
+    @media (max-width: 720px) {
+      body { overflow: auto; padding: 16px; }
+      .shell { grid-template-columns: 1fr; min-height: auto; max-width: 440px; }
+      .intro { padding: 28px 28px 24px; min-height: 230px; border-right: 0; border-bottom: 1px solid #ffffff16; }
+      .hero { margin: 35px 0 25px; }
+      .hero h1 { font-size: 44px; }
+      .form-panel { padding: 34px 28px 38px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="orb one"></div><div class="orb two"></div>
+  <main class="shell">
+    <section class="intro">
+      <div class="brand"><span>PL</span> PREETHAM LS</div>
+      <div class="hero">
+        <h1>Welcome<br>to your<br><em>space.</em></h1>
+        <p>A place for fresh ideas, bold goals, and everything you're building next. Sign in and make it yours.</p>
+      </div>
+      <div class="signature">Personal portal · Est. 2026</div>
+    </section>
+    <section class="form-panel">
+      <div class="eyebrow">Good to see you again</div>
+      <h2>Sign in</h2>
+      <p class="sub">Enter your details to access your account.</p>
+      <form action="#" method="post">
+        <div class="field">
+          <label for="email">EMAIL ADDRESS</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="password">PASSWORD</label>
+          <input id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+        </div>
+        <div class="options">
+          <label class="remember"><input type="checkbox" name="remember"> Remember me</label>
+          <a href="#">Forgot password?</a>
+        </div>
+        <button type="submit">SIGN IN &nbsp; →</button>
+      </form>
+      <div class="divider">YOUR JOURNEY STARTS HERE</div>
+      <p class="signup">New around here? <a href="#">Create an account</a></p>
+      <p class="secure">✦ &nbsp; Designed with care for PREETHAM LS</p>
+    </section>
+  </main>
+</body>
+</html>
